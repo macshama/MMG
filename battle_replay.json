@@ -8,7 +8,7 @@
   "events": [
     {
       "v": 4,
-      "id": "ec338c4f-6dba-4ea8-b947-4f0a2dcc8537",
+      "id": "78bdadf2-837e-49cd-87e2-a775fece1c06",
       "turn": 0,
       "actor": "SYSTEM",
       "type": "battle_start",
@@ -18,7 +18,7 @@
     },
     {
       "v": 4,
-      "id": "20669b7d-2d42-4f7d-a549-185b2cb8c7e0",
+      "id": "ec2ac048-7cef-433e-a34d-e383e061f5e1",
       "turn": 1,
       "actor": "SYSTEM",
       "type": "turn_start",
@@ -28,7 +28,7 @@
     },
     {
       "v": 4,
-      "id": "9507720d-43b7-4db8-b169-63d1bef0160a",
+      "id": "51911604-7157-4534-9f6c-7bd4d8c18220",
       "turn": 1,
       "actor": "A",
       "type": "skill",
@@ -40,7 +40,7 @@
     },
     {
       "v": 4,
-      "id": "3099ee0d-dc10-4a60-a943-b1b26e056121",
+      "id": "06b32c04-b501-4d4f-be45-a9658c889cda",
       "turn": 1,
       "actor": "A",
       "type": "damage",
@@ -48,12 +48,13 @@
         "skillId": "toxicBurst",
         "effect": "Heavy Hit",
         "amount": 15,
+        "baseAmount": 15,
         "target": "B"
       }
     },
     {
       "v": 4,
-      "id": "8f62e4b2-444e-441d-87f7-43d6954a87b7",
+      "id": "f1351a83-7494-4c2d-8f88-99021908438a",
       "turn": 1,
       "actor": "B",
       "type": "skill",
@@ -65,7 +66,7 @@
     },
     {
       "v": 4,
-      "id": "0a798d18-c853-4414-a7ee-395d24817aac",
+      "id": "53b95402-e787-4d74-af37-7e520fe255d0",
       "turn": 1,
       "actor": "B",
       "type": "damage",
@@ -73,12 +74,13 @@
         "skillId": "toxicBurst",
         "effect": "Heavy Hit",
         "amount": 15,
+        "baseAmount": 15,
         "target": "A"
       }
     },
     {
       "v": 4,
-      "id": "b032f245-68f4-47eb-ae8b-b32f46654436",
+      "id": "e24371e0-88a9-41c7-9ce3-9d4cb6bbc668",
       "turn": 1,
       "actor": "SYSTEM",
       "type": "turn_end",
@@ -88,7 +90,7 @@
     },
     {
       "v": 4,
-      "id": "8433024d-be82-42c3-8e1b-b778fa9b45e4",
+      "id": "20a9b420-598f-4ca5-a4b9-2548cf0c85e9",
       "turn": 2,
       "actor": "SYSTEM",
       "type": "turn_start",
@@ -98,7 +100,7 @@
     },
     {
       "v": 4,
-      "id": "29743c78-6f8e-45f0-a6be-40395964c881",
+      "id": "6a0da4fb-acba-433c-9a3a-70b0a8e3183a",
       "turn": 2,
       "actor": "A",
       "type": "skill",
@@ -110,7 +112,7 @@
     },
     {
       "v": 4,
-      "id": "0f95e8f0-4ff7-48f1-bd1a-9693a3fa53fa",
+      "id": "6653effa-6f1a-4c67-bd2f-8a27bfedceee",
       "turn": 2,
       "actor": "A",
       "type": "damage",
@@ -118,12 +120,13 @@
         "skillId": "toxicBurst",
         "effect": "Heavy Hit",
         "amount": 15,
+        "baseAmount": 15,
         "target": "B"
       }
     },
     {
       "v": 4,
-      "id": "45c69274-7a6a-46d3-abf5-3a0a818821c5",
+      "id": "f3d462e5-d87a-4ff6-bd60-8c6d810a5da4",
       "turn": 2,
       "actor": "SYSTEM",
       "type": "battle_end",

@@ -1,3 +1,7 @@
+// PHASE 9 LOCK — Deterministic Combat Core
+// Do not modify without bumping engine phase
+
+
 // ============================================================================
 // TurnEngine.ts — Canonical Turn Sequence (with TickProcessor import fixed)
 // ============================================================================

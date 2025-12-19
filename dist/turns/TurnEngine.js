@@ -1,7 +1,6 @@
 "use strict";
-// ============================================================================
-// TurnEngine.ts — Canonical Turn Sequence (with TickProcessor import fixed)
-// ============================================================================
+// PHASE 9 LOCK — Deterministic Combat Core
+// Do not modify without bumping engine phase
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.TurnEngine = void 0;
 const SkillEffectProcessor_1 = require("../effects/SkillEffectProcessor");

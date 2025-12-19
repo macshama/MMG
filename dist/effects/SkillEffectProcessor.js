@@ -1,7 +1,6 @@
 "use strict";
-// ============================================================================
-// effects/SkillEffectProcessor.ts — Skill Execution (Phase 9 LOCKED)
-// ============================================================================
+// PHASE 9 LOCK — Deterministic Combat Core
+// Do not modify without bumping engine phase
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.SkillEffectProcessor = void 0;
 const EffectResolver_1 = require("./EffectResolver");

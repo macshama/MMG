@@ -1,10 +1,17 @@
 // ============================================================================
-// effects/EffectResolver.ts — Canonical Effect Application (Phase 9 LOCKED)
+// effects/EffectResolver.ts — Canonical Effect Application
+// PHASE 9 LOCK — Deterministic Combat Core
+// PHASE 10 — Controlled Damage Variance (Feature-Flagged)
+// Do not modify without bumping engine phase
 // ============================================================================
 
 import { GameState } from "../state/GameState";
 import { ReplayActor } from "../types/ReplayEvent";
 import { EffectDefinition } from "../types/EffectDefinition";
+import { ENGINE_FLAGS } from "../config/engineFlags";
+
+// ±20% bounded variance
+const DAMAGE_VARIANCE_PCT = 0.2;
 
 export class EffectResolver {
   static applyEffect(
@@ -15,20 +22,37 @@ export class EffectResolver {
     skillId: string
   ) {
     // SYSTEM should never be a combat target
-    if (target === "SYSTEM" || source === "SYSTEM") return;
+    if (source === "SYSTEM" || target === "SYSTEM") return;
 
     const targetMutant = state.players[target].mutant;
 
     switch (effect.kind) {
       case "damage": {
-        const amount = Math.max(0, effect.amount);
+        const base = Math.max(0, effect.amount);
+        let finalAmount = base;
 
-        targetMutant.hp = Math.max(0, targetMutant.hp - amount);
+        // -------------------------------------------------------------------
+        // PHASE 10 — Controlled Damage Variance
+        // -------------------------------------------------------------------
+        if (ENGINE_FLAGS.DAMAGE_VARIANCE && base > 0) {
+  const delta = Math.floor(base * DAMAGE_VARIANCE_PCT);
+  const min = Math.max(0, base - delta);
+  const max = base + delta;
+  const span = max - min + 1;
+
+  // Deterministic bounded variance (no RNG assumptions)
+  const roll = Math.abs(state.rng.next()) % span;
+  finalAmount = min + roll;
+}
+
+
+        targetMutant.hp = Math.max(0, targetMutant.hp - finalAmount);
 
         state.logEvent(source, "damage", {
           skillId,
           effect: effect.name,
-          amount,
+          amount: finalAmount,
+          baseAmount: base,
           target
         });
 
@@ -56,7 +80,7 @@ export class EffectResolver {
       }
 
       default:
-        // Phase 9 intentionally ignores buffs/dots/etc.
+        // Phase 10 intentionally ignores buffs/dots/etc.
         break;
     }
   }

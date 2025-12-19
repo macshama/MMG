@@ -1,23 +1,43 @@
 "use strict";
 // ============================================================================
-// effects/EffectResolver.ts — Canonical Effect Application (Phase 9 LOCKED)
+// effects/EffectResolver.ts — Canonical Effect Application
+// PHASE 9 LOCK — Deterministic Combat Core
+// PHASE 10 — Controlled Damage Variance (Feature-Flagged)
+// Do not modify without bumping engine phase
 // ============================================================================
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.EffectResolver = void 0;
+const engineFlags_1 = require("../config/engineFlags");
+// ±20% bounded variance
+const DAMAGE_VARIANCE_PCT = 0.2;
 class EffectResolver {
     static applyEffect(state, source, target, effect, skillId) {
         // SYSTEM should never be a combat target
-        if (target === "SYSTEM" || source === "SYSTEM")
+        if (source === "SYSTEM" || target === "SYSTEM")
             return;
         const targetMutant = state.players[target].mutant;
         switch (effect.kind) {
             case "damage": {
-                const amount = Math.max(0, effect.amount);
-                targetMutant.hp = Math.max(0, targetMutant.hp - amount);
+                const base = Math.max(0, effect.amount);
+                let finalAmount = base;
+                // -------------------------------------------------------------------
+                // PHASE 10 — Controlled Damage Variance
+                // -------------------------------------------------------------------
+                if (engineFlags_1.ENGINE_FLAGS.DAMAGE_VARIANCE && base > 0) {
+                    const delta = Math.floor(base * DAMAGE_VARIANCE_PCT);
+                    const min = Math.max(0, base - delta);
+                    const max = base + delta;
+                    const span = max - min + 1;
+                    // Deterministic bounded variance (no RNG assumptions)
+                    const roll = Math.abs(state.rng.next()) % span;
+                    finalAmount = min + roll;
+                }
+                targetMutant.hp = Math.max(0, targetMutant.hp - finalAmount);
                 state.logEvent(source, "damage", {
                     skillId,
                     effect: effect.name,
-                    amount,
+                    amount: finalAmount,
+                    baseAmount: base,
                     target
                 });
                 break;
@@ -35,7 +55,7 @@ class EffectResolver {
                 break;
             }
             default:
-                // Phase 9 intentionally ignores buffs/dots/etc.
+                // Phase 10 intentionally ignores buffs/dots/etc.
                 break;
         }
     }

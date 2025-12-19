@@ -1,3 +1,7 @@
+// PHASE 9 LOCK — Deterministic Combat Core
+// Do not modify without bumping engine phase
+
+
 // ============================================================================
 // effects/SkillEffectProcessor.ts — Skill Execution (Phase 9 LOCKED)
 // ============================================================================
