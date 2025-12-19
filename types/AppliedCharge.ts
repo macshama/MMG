@@ -1,0 +1,1 @@
+export interface AppliedCharge { id: string; }

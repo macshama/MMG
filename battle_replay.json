@@ -1,0 +1,136 @@
+{
+  "v": 4,
+  "metadata": {
+    "seed": 12345,
+    "winner": "A",
+    "turns": 2
+  },
+  "events": [
+    {
+      "v": 4,
+      "id": "ec338c4f-6dba-4ea8-b947-4f0a2dcc8537",
+      "turn": 0,
+      "actor": "SYSTEM",
+      "type": "battle_start",
+      "payload": {
+        "seed": 12345
+      }
+    },
+    {
+      "v": 4,
+      "id": "20669b7d-2d42-4f7d-a549-185b2cb8c7e0",
+      "turn": 1,
+      "actor": "SYSTEM",
+      "type": "turn_start",
+      "payload": {
+        "turn": 1
+      }
+    },
+    {
+      "v": 4,
+      "id": "9507720d-43b7-4db8-b169-63d1bef0160a",
+      "turn": 1,
+      "actor": "A",
+      "type": "skill",
+      "payload": {
+        "skillId": "toxicBurst",
+        "target": "B",
+        "cost": 1
+      }
+    },
+    {
+      "v": 4,
+      "id": "3099ee0d-dc10-4a60-a943-b1b26e056121",
+      "turn": 1,
+      "actor": "A",
+      "type": "damage",
+      "payload": {
+        "skillId": "toxicBurst",
+        "effect": "Heavy Hit",
+        "amount": 15,
+        "target": "B"
+      }
+    },
+    {
+      "v": 4,
+      "id": "8f62e4b2-444e-441d-87f7-43d6954a87b7",
+      "turn": 1,
+      "actor": "B",
+      "type": "skill",
+      "payload": {
+        "skillId": "toxicBurst",
+        "target": "A",
+        "cost": 1
+      }
+    },
+    {
+      "v": 4,
+      "id": "0a798d18-c853-4414-a7ee-395d24817aac",
+      "turn": 1,
+      "actor": "B",
+      "type": "damage",
+      "payload": {
+        "skillId": "toxicBurst",
+        "effect": "Heavy Hit",
+        "amount": 15,
+        "target": "A"
+      }
+    },
+    {
+      "v": 4,
+      "id": "b032f245-68f4-47eb-ae8b-b32f46654436",
+      "turn": 1,
+      "actor": "SYSTEM",
+      "type": "turn_end",
+      "payload": {
+        "turn": 1
+      }
+    },
+    {
+      "v": 4,
+      "id": "8433024d-be82-42c3-8e1b-b778fa9b45e4",
+      "turn": 2,
+      "actor": "SYSTEM",
+      "type": "turn_start",
+      "payload": {
+        "turn": 2
+      }
+    },
+    {
+      "v": 4,
+      "id": "29743c78-6f8e-45f0-a6be-40395964c881",
+      "turn": 2,
+      "actor": "A",
+      "type": "skill",
+      "payload": {
+        "skillId": "toxicBurst",
+        "target": "B",
+        "cost": 1
+      }
+    },
+    {
+      "v": 4,
+      "id": "0f95e8f0-4ff7-48f1-bd1a-9693a3fa53fa",
+      "turn": 2,
+      "actor": "A",
+      "type": "damage",
+      "payload": {
+        "skillId": "toxicBurst",
+        "effect": "Heavy Hit",
+        "amount": 15,
+        "target": "B"
+      }
+    },
+    {
+      "v": 4,
+      "id": "45c69274-7a6a-46d3-abf5-3a0a818821c5",
+      "turn": 2,
+      "actor": "SYSTEM",
+      "type": "battle_end",
+      "payload": {
+        "winner": "A",
+        "turn": 2
+      }
+    }
+  ]
+}

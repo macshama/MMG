@@ -1,0 +1,17 @@
+{
+  "name": "motor-mutants-engine",
+  "version": "1.0.0",
+  "type": "commonjs",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/demo.js"
+  },
+  "dependencies": {
+    "typescript": "^5.9.3",
+    "uuid": "^13.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.1",
+    "@types/uuid": "^10.0.0"
+  }
+}
